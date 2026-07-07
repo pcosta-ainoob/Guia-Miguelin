@@ -1,0 +1,1693 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Guía Miguelín</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===========================
+       DESIGN TOKENS
+    =========================== */
+    :root {
+      --color-brand:           #BD2333;
+      --color-brand-dark:      #a31e2c;
+      --color-text-primary:    #191919;
+      --color-text-secondary:  #333333;
+      --color-text-tertiary:   #757575;
+      --color-text-inverse:    #ffffff;
+      --color-surface-footer:  #000C34;
+      --color-surface-light:   #F2F2F2;
+      --color-border:          #CCCCCC;
+      --color-white:           #ffffff;
+
+      --font-family: 'Figtree', 'Helvetica Neue Light', sans-serif;
+      --font-size-xs:  11px;
+      --font-size-sm:  12px;
+      --font-size-md:  14px;
+      --font-size-lg:  15px;
+      --font-size-xl:  16px;
+      --font-size-2xl: 18px;
+      --font-size-3xl: 20px;
+      --font-size-4xl: 22px;
+      --font-weight-regular:  400;
+      --font-weight-medium:   500;
+      --font-weight-semibold: 600;
+      --font-weight-bold:     700;
+
+      --space-3:  6px;
+      --space-5:  8px;
+      --space-6:  9px;
+      --space-7:  16px;
+      --space-8:  18px;
+      --space-9:  24px;
+      --space-10: 32px;
+      --space-11: 48px;
+      --space-12: 64px;
+
+      --radius-xs:   8px;
+      --radius-sm:   4px;
+      --radius-pill: 100px;
+      --motion:      300ms cubic-bezier(0.4, 0, 0.2, 1);
+
+      --max-width:    1280px;
+      --header-h:     64px;
+    }
+
+    /* ===========================
+       RESET & BASE
+    =========================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-family);
+      font-size: var(--font-size-2xl);
+      font-weight: var(--font-weight-regular);
+      line-height: 27px;
+      color: var(--color-text-primary);
+      background: var(--color-white);
+    }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: var(--font-family); cursor: pointer; border: none; background: none; }
+    ul { list-style: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--color-brand);
+      outline-offset: 2px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ===========================
+       SKIP LINK
+    =========================== */
+    .skip-link {
+      position: absolute;
+      top: -48px;
+      left: 0;
+      background: var(--color-brand);
+      color: var(--color-white);
+      padding: var(--space-5) var(--space-7);
+      z-index: 300;
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-semibold);
+      border-radius: 0 0 var(--radius-sm) 0;
+      transition: top var(--motion);
+    }
+    .skip-link:focus { top: 0; }
+
+    /* ===========================
+       HEADER
+    =========================== */
+    .header {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      height: var(--header-h);
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      display: flex;
+      align-items: center;
+    }
+    .header__inner {
+      max-width: var(--max-width);
+      width: 100%;
+      margin: 0 auto;
+      padding: 0 var(--space-10);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-10);
+    }
+    .header__logo {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      flex-shrink: 0;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+    .header__logo-badge {
+      width: 36px;
+      height: 36px;
+      background: var(--color-brand);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .header__logo-text {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-primary);
+      letter-spacing: -0.01em;
+    }
+    .header__logo-text em { color: var(--color-brand); font-style: normal; }
+    .header__nav { display: flex; align-items: center; gap: 4px; }
+    .nav__btn {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-primary);
+      padding: var(--space-3) var(--space-7);
+      border-radius: var(--radius-sm);
+      transition: color var(--motion);
+    }
+    .nav__btn:hover { color: var(--color-brand); }
+    .nav__btn[aria-current="page"] {
+      color: var(--color-brand);
+      font-weight: var(--font-weight-semibold);
+    }
+    .header__hamburger {
+      display: none;
+      padding: var(--space-5);
+      color: var(--color-text-primary);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    /* ===========================
+       MOBILE NAV
+    =========================== */
+    .mobile-nav {
+      display: none;
+      position: fixed;
+      top: var(--header-h);
+      inset-inline: 0;
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      z-index: 99;
+      padding: var(--space-5) var(--space-7);
+      flex-direction: column;
+    }
+    .mobile-nav.is-open { display: flex; }
+    .mobile-nav .nav__btn {
+      width: 100%;
+      text-align: left;
+      padding: var(--space-7) var(--space-5);
+      border-bottom: 1px solid var(--color-surface-light);
+    }
+
+    /* ===========================
+       PAGES
+    =========================== */
+    .page { display: none; min-height: 100vh; padding-top: var(--header-h); }
+    .page.is-active {
+      display: block;
+      animation: fadeUp .2s ease;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ===========================
+       LAYOUT HELPERS
+    =========================== */
+    .container {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding-inline: var(--space-10);
+    }
+    .section { padding-block: var(--space-12); }
+    .section--alt { background: var(--color-surface-light); }
+    .section__kicker {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--color-brand);
+      margin-bottom: var(--space-5);
+    }
+    .section__title {
+      font-size: clamp(28px, 3vw, 36px);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: var(--space-7);
+    }
+    .section__desc {
+      font-size: var(--font-size-2xl);
+      color: var(--color-text-tertiary);
+      max-width: 540px;
+      line-height: 1.65;
+    }
+    .section__header { margin-bottom: var(--space-10); }
+
+    /* ===========================
+       BUTTONS
+    =========================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-5);
+      font-family: var(--font-family);
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-semibold);
+      padding: 14px var(--space-9);
+      border-radius: var(--radius-sm);
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: all var(--motion);
+      white-space: nowrap;
+      line-height: 1;
+    }
+    .btn--primary { background: var(--color-brand); color: var(--color-white); border-color: var(--color-brand); }
+    .btn--primary:hover { background: var(--color-brand-dark); border-color: var(--color-brand-dark); }
+    .btn--ghost { background: transparent; color: var(--color-white); border-color: rgba(255,255,255,.5); }
+    .btn--ghost:hover { border-color: var(--color-white); background: rgba(255,255,255,.08); }
+
+    /* ===========================
+       HERO
+    =========================== */
+    .hero {
+      position: relative;
+      height: min(90vh, 780px);
+      min-height: 500px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+    }
+    .hero__canvas {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, #1a0a0a 0%, #2d0f0f 35%, #0f0f1a 70%, #08080f 100%);
+    }
+    .hero__grid {
+      position: absolute;
+      inset: 0;
+      opacity: .055;
+      background-image:
+        linear-gradient(rgba(189,35,51,.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(189,35,51,.6) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .hero__star-bg {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 320px;
+      color: var(--color-brand);
+      opacity: .035;
+      user-select: none;
+      line-height: 1;
+    }
+    .hero__grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,.05) 0%, rgba(0,0,0,.25) 45%, rgba(0,0,0,.78) 100%);
+    }
+    .hero__content {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-12) var(--space-10);
+    }
+    .hero__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--color-brand);
+      margin-bottom: var(--space-7);
+    }
+    .hero__eyebrow::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--color-brand);
+    }
+    .hero__title {
+      font-size: clamp(36px, 6.5vw, 78px);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-white);
+      line-height: 1.04;
+      letter-spacing: -.025em;
+      max-width: 680px;
+      margin-bottom: var(--space-8);
+    }
+    .hero__subtitle {
+      font-size: var(--font-size-2xl);
+      color: rgba(255,255,255,.72);
+      max-width: 460px;
+      line-height: 1.65;
+      margin-bottom: var(--space-10);
+    }
+    .hero__ctas { display: flex; gap: var(--space-7); flex-wrap: wrap; }
+
+    /* ===========================
+       STATS BAR
+    =========================== */
+    .stats-bar {
+      background: var(--color-brand);
+      padding-block: var(--space-10);
+    }
+    .stats-bar__inner {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: var(--space-10);
+      text-align: center;
+    }
+    .stat__num {
+      font-size: clamp(28px, 4vw, 40px);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-white);
+      line-height: 1;
+      margin-bottom: var(--space-3);
+    }
+    .stat__label {
+      font-size: var(--font-size-sm);
+      color: rgba(255,255,255,.75);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* ===========================
+       FEATURED STRIP
+    =========================== */
+    .featured-strip {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: var(--space-9);
+      margin-top: var(--space-10);
+    }
+    .featured-main {
+      border-radius: var(--radius-xs);
+      background: var(--color-text-primary);
+      min-height: 420px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: var(--space-10);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform var(--motion);
+    }
+    .featured-main:hover { transform: scale(1.005); }
+    .featured-main__lines {
+      position: absolute;
+      inset: 0;
+      opacity: .04;
+      background: repeating-linear-gradient(
+        0deg,
+        var(--color-brand) 0, var(--color-brand) 1px,
+        transparent 1px, transparent 44px
+      );
+    }
+    .featured-main__grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, rgba(0,0,0,.88) 100%);
+    }
+    .featured-main__body { position: relative; z-index: 1; }
+    .featured-main__chip {
+      display: inline-block;
+      background: var(--color-brand);
+      color: var(--color-white);
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      padding: 4px var(--space-7);
+      border-radius: var(--radius-sm);
+      margin-bottom: var(--space-7);
+    }
+    .featured-main__name {
+      font-size: clamp(24px, 3vw, 32px);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-white);
+      letter-spacing: -.02em;
+      line-height: 1.15;
+      margin-bottom: var(--space-5);
+    }
+    .featured-main__meta { font-size: var(--font-size-md); color: rgba(255,255,255,.55); }
+
+    .featured-list { display: flex; flex-direction: column; gap: var(--space-7); }
+    .featured-item {
+      display: flex;
+      gap: var(--space-7);
+      padding: var(--space-7);
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--color-border);
+      cursor: pointer;
+      transition: border-color var(--motion), background var(--motion);
+    }
+    .featured-item:hover { border-color: var(--color-brand); background: rgba(189,35,51,.03); }
+    .featured-item:hover .fi-name { color: var(--color-brand); }
+    .featured-item__icon {
+      width: 72px;
+      height: 72px;
+      border-radius: var(--radius-sm);
+      background: var(--color-surface-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 26px;
+      flex-shrink: 0;
+    }
+    .fi-name {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-3);
+      transition: color var(--motion);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .fi-meta { font-size: var(--font-size-sm); color: var(--color-text-tertiary); }
+
+    .featured-empty {
+      border: 2px dashed var(--color-border);
+      border-radius: var(--radius-xs);
+      padding: var(--space-10);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-5);
+      text-align: center;
+      color: var(--color-text-tertiary);
+      min-height: 420px;
+    }
+    .featured-empty__icon { font-size: 40px; opacity: .4; }
+    .featured-empty__text { font-size: var(--font-size-md); }
+
+    /* ===========================
+       DISTINCTION LEGEND
+    =========================== */
+    .legend-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-7);
+    }
+    .legend-card {
+      display: flex;
+      gap: var(--space-8);
+      align-items: flex-start;
+      padding: var(--space-9);
+      border-radius: var(--radius-xs);
+      background: var(--color-white);
+      border: 1px solid var(--color-border);
+      transition: border-color var(--motion);
+    }
+    .legend-card:hover { border-color: var(--color-brand); }
+    .legend-card__icon { font-size: 28px; flex-shrink: 0; line-height: 1.2; }
+    .legend-card__title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-3);
+    }
+    .legend-card__desc {
+      font-size: var(--font-size-md);
+      color: var(--color-text-tertiary);
+      line-height: 1.65;
+    }
+
+    /* ===========================
+       CITY PAGE HEADER
+    =========================== */
+    .city-hero {
+      background: var(--color-text-primary);
+      color: var(--color-white);
+      padding: var(--space-11) var(--space-10) var(--space-10);
+    }
+    .city-hero__inner { max-width: var(--max-width); margin: 0 auto; }
+    .city-hero__kicker {
+      font-size: var(--font-size-sm);
+      text-transform: uppercase;
+      letter-spacing: .15em;
+      color: var(--color-brand);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-5);
+    }
+    .city-hero__title {
+      font-size: clamp(36px, 5.5vw, 64px);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -.025em;
+      margin-bottom: var(--space-7);
+    }
+    .city-hero__desc {
+      font-size: var(--font-size-2xl);
+      color: rgba(255,255,255,.62);
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    /* ===========================
+       FILTER BAR
+    =========================== */
+    .filter-bar {
+      background: var(--color-white);
+      border-bottom: 1px solid var(--color-border);
+      position: sticky;
+      top: var(--header-h);
+      z-index: 50;
+    }
+    .filter-bar__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: var(--space-7) var(--space-10);
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .filter-bar__inner::-webkit-scrollbar { display: none; }
+    .filter-chip {
+      font-family: var(--font-family);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      background: var(--color-surface-light);
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      padding: 6px var(--space-8);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all var(--motion);
+    }
+    .filter-chip:hover { background: var(--color-border); }
+    .filter-chip[aria-pressed="true"] {
+      background: var(--color-brand);
+      color: var(--color-white);
+    }
+
+    /* ===========================
+       RESTAURANT CARDS
+    =========================== */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-9);
+    }
+    .r-card {
+      background: var(--color-white);
+      border-radius: var(--radius-xs);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,.08);
+      transition: box-shadow var(--motion), transform var(--motion);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+    }
+    .r-card:hover {
+      box-shadow: 0 10px 28px rgba(0,0,0,.13);
+      transform: translateY(-2px);
+    }
+    .r-card:hover .r-card__name { color: var(--color-brand); }
+    .r-card__img {
+      position: relative;
+      aspect-ratio: 3/2;
+      background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 52px;
+    }
+    .r-card__badge {
+      position: absolute;
+      top: var(--space-7);
+      left: var(--space-7);
+      background: rgba(255,255,255,.96);
+      border-radius: var(--radius-sm);
+      padding: 4px var(--space-5);
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      box-shadow: 0 1px 4px rgba(0,0,0,.16);
+      backdrop-filter: blur(4px);
+    }
+    .r-card__body {
+      padding: var(--space-7) var(--space-8);
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-3);
+    }
+    .r-card__name {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      transition: color var(--motion);
+      line-height: 1.25;
+    }
+    .r-card__meta {
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+      font-size: var(--font-size-md);
+      color: var(--color-text-tertiary);
+    }
+    .r-card__dot {
+      width: 3px; height: 3px;
+      border-radius: 50%;
+      background: var(--color-border);
+      flex-shrink: 0;
+    }
+    .r-card__desc {
+      font-size: var(--font-size-md);
+      color: var(--color-text-secondary);
+      line-height: 1.6;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      flex: 1;
+      margin-top: var(--space-3);
+    }
+    .r-card__foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: var(--space-7);
+      padding-top: var(--space-7);
+      border-top: 1px solid var(--color-surface-light);
+    }
+    .r-card__tags { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+    .tag {
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-tertiary);
+      background: var(--color-surface-light);
+      padding: 3px var(--space-5);
+      border-radius: var(--radius-pill);
+      text-transform: uppercase;
+      letter-spacing: .02em;
+    }
+    .r-card__price { font-size: var(--font-size-md); color: var(--color-text-tertiary); font-weight: var(--font-weight-medium); }
+
+    .empty-grid {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: var(--space-12) var(--space-10);
+      color: var(--color-text-tertiary);
+    }
+    .empty-grid__icon { font-size: 56px; margin-bottom: var(--space-8); display: block; }
+    .empty-grid__title {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-text-secondary);
+      margin-bottom: var(--space-5);
+    }
+    .empty-grid__desc { font-size: var(--font-size-xl); max-width: 380px; margin: 0 auto; line-height: 1.6; }
+
+    /* ===========================
+       ABOUT PAGE
+    =========================== */
+    .about-hero {
+      background: var(--color-brand);
+      color: var(--color-white);
+      padding: var(--space-12) var(--space-10);
+    }
+    .about-hero__inner { max-width: var(--max-width); margin: 0 auto; }
+    .about-hero__title {
+      font-size: clamp(30px, 4.5vw, 52px);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -.025em;
+      margin-bottom: var(--space-7);
+    }
+    .about-hero__lead {
+      font-size: var(--font-size-2xl);
+      line-height: 1.7;
+      opacity: .88;
+      max-width: 600px;
+    }
+    .about-body { padding-block: var(--space-12); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-12);
+      align-items: start;
+    }
+    .about-text h2 {
+      font-size: var(--font-size-4xl);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -.01em;
+      margin-bottom: var(--space-7);
+    }
+    .about-text p {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      margin-bottom: var(--space-7);
+    }
+    .values-list { display: flex; flex-direction: column; gap: var(--space-7); }
+    .value-card {
+      padding: var(--space-9);
+      border-radius: var(--radius-xs);
+      border: 1px solid var(--color-border);
+    }
+    .value-card__num {
+      font-size: var(--font-size-3xl);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-brand);
+      margin-bottom: var(--space-5);
+    }
+    .value-card__title {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-3);
+    }
+    .value-card__desc { font-size: var(--font-size-md); color: var(--color-text-tertiary); line-height: 1.65; }
+
+    /* ===========================
+       MODAL
+    =========================== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,.58);
+      z-index: 200;
+      overflow-y: auto;
+      padding: var(--space-10) var(--space-7);
+      align-items: flex-start;
+      justify-content: center;
+    }
+    .modal-overlay.is-open { display: flex; }
+    .modal {
+      background: var(--color-white);
+      border-radius: var(--radius-xs);
+      max-width: 660px;
+      width: 100%;
+      overflow: hidden;
+      margin: auto;
+    }
+    .modal__cover {
+      height: 220px;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 72px;
+      position: relative;
+    }
+    .modal__close {
+      position: absolute;
+      top: var(--space-7);
+      right: var(--space-7);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.9);
+      color: var(--color-text-primary);
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background var(--motion);
+      border: none;
+      cursor: pointer;
+    }
+    .modal__close:hover { background: var(--color-white); }
+    .modal__body { padding: var(--space-10); }
+    .modal__distinction { margin-bottom: var(--space-5); }
+    .modal__name {
+      font-size: clamp(24px, 3.5vw, 32px);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: -.02em;
+      margin-bottom: var(--space-7);
+    }
+    .modal__meta {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-7);
+      margin-bottom: var(--space-9);
+    }
+    .modal__meta-item {}
+    .modal__meta-label {
+      font-size: var(--font-size-xs);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--color-text-tertiary);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: 4px;
+    }
+    .modal__meta-value { font-size: var(--font-size-xl); font-weight: var(--font-weight-medium); }
+    .modal__hr { border: none; border-top: 1px solid var(--color-surface-light); margin-block: var(--space-9); }
+    .modal__comment-label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--color-text-tertiary);
+      margin-bottom: var(--space-7);
+    }
+    .modal__comment {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      line-height: 1.75;
+      border-left: 3px solid var(--color-brand);
+      padding-left: var(--space-8);
+    }
+
+    /* ===========================
+       DISTINCTIONS (inline)
+    =========================== */
+    .dist {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+    .dist--plate {
+      font-size: var(--font-size-md);
+      color: var(--color-text-tertiary);
+      font-weight: var(--font-weight-medium);
+    }
+
+    /* ===========================
+       FOOTER
+    =========================== */
+    .footer {
+      background: var(--color-surface-footer);
+      color: var(--color-white);
+      padding-block: var(--space-12) var(--space-10);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: var(--space-11);
+      margin-bottom: var(--space-11);
+    }
+    .footer__brand {
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-bold);
+      margin-bottom: var(--space-7);
+    }
+    .footer__brand em { color: var(--color-brand); font-style: normal; }
+    .footer__tagline {
+      font-size: var(--font-size-md);
+      color: rgba(255,255,255,.45);
+      line-height: 1.7;
+      margin-bottom: var(--space-8);
+    }
+    .footer__stars { display: flex; gap: 4px; }
+    .footer__col-title {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: rgba(255,255,255,.35);
+      margin-bottom: var(--space-8);
+    }
+    .footer__links { display: flex; flex-direction: column; gap: var(--space-7); }
+    .footer__links button, .footer__links span {
+      font-family: var(--font-family);
+      font-size: var(--font-size-md);
+      color: rgba(255,255,255,.65);
+      background: none;
+      border: none;
+      cursor: pointer;
+      text-align: left;
+      padding: 0;
+      transition: color var(--motion);
+    }
+    .footer__links button:hover { color: var(--color-white); }
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,.1);
+      padding-top: var(--space-9);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-7);
+      flex-wrap: wrap;
+    }
+    .footer__copy { font-size: var(--font-size-sm); color: rgba(255,255,255,.3); }
+
+    /* ===========================
+       RESPONSIVE
+    =========================== */
+    @media (max-width: 1024px) {
+      .cards-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer__grid { grid-template-columns: 1fr 1fr; gap: var(--space-10); }
+      .stats-bar__inner { grid-template-columns: repeat(2, 1fr); }
+      .featured-strip { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: var(--space-10); }
+      .legend-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .header__nav { display: none; }
+      .header__hamburger { display: flex; }
+      .header__inner { padding-inline: var(--space-7); }
+      .cards-grid { grid-template-columns: 1fr; }
+      .hero__content { padding: var(--space-10) var(--space-7); }
+      .hero__ctas { flex-direction: column; align-items: flex-start; }
+      .section { padding-block: var(--space-10); }
+      .container { padding-inline: var(--space-7); }
+      .footer__grid { grid-template-columns: 1fr; gap: var(--space-9); }
+      .stats-bar__inner { grid-template-columns: 1fr 1fr; gap: var(--space-7); }
+      .modal__meta { grid-template-columns: 1fr; }
+      .city-hero { padding-inline: var(--space-7); }
+      .filter-bar__inner { padding-inline: var(--space-7); }
+      .about-hero { padding-inline: var(--space-7); }
+    }
+  </style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Saltar al contenido</a>
+
+<!-- ============================
+     HEADER
+============================ -->
+<header class="header" role="banner">
+  <div class="header__inner">
+    <button class="header__logo" onclick="nav('home')" aria-label="Guía Miguelín — Ir al inicio">
+      <div class="header__logo-badge" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="white"><path d="M10 1L12.2 7.5H19L13.4 11.5L15.6 18L10 14L4.4 18L6.6 11.5L1 7.5H7.8L10 1Z"/></svg>
+      </div>
+      <span class="header__logo-text">Guía <em>Miguelín</em></span>
+    </button>
+
+    <nav class="header__nav" aria-label="Navegación principal">
+      <button class="nav__btn" id="nav-home" onclick="nav('home')" aria-current="page">Inicio</button>
+      <button class="nav__btn" id="nav-barcelona" onclick="nav('barcelona')">Barcelona</button>
+      <button class="nav__btn" id="nav-madrid" onclick="nav('madrid')">Madrid</button>
+      <button class="nav__btn" id="nav-about" onclick="nav('about')">Sobre nosotros</button>
+    </nav>
+
+    <button class="header__hamburger" id="hamburger" onclick="toggleMenu()"
+      aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-nav">☰</button>
+  </div>
+</header>
+
+<nav class="mobile-nav" id="mobile-nav" aria-label="Menú móvil">
+  <button class="nav__btn" onclick="nav('home');   toggleMenu()">Inicio</button>
+  <button class="nav__btn" onclick="nav('barcelona'); toggleMenu()">Barcelona</button>
+  <button class="nav__btn" onclick="nav('madrid');  toggleMenu()">Madrid</button>
+  <button class="nav__btn" onclick="nav('about');   toggleMenu()">Sobre nosotros</button>
+</nav>
+
+<main id="main">
+
+  <!-- ============================
+       PAGE: INICIO
+  ============================ -->
+  <div class="page is-active" id="page-home">
+
+    <!-- Hero -->
+    <section class="hero" aria-label="Portada">
+      <div class="hero__canvas" aria-hidden="true"></div>
+      <div class="hero__grid" aria-hidden="true"></div>
+      <div class="hero__star-bg" aria-hidden="true">★</div>
+      <div class="hero__grad" aria-hidden="true"></div>
+      <div class="hero__content">
+        <p class="hero__eyebrow" aria-hidden="true">La guía gastronómica</p>
+        <h1 class="hero__title">Los mejores restaurantes de España</h1>
+        <p class="hero__subtitle">Descubre la excelencia culinaria en Barcelona y Madrid, seleccionada con rigor y pasión.</p>
+        <div class="hero__ctas">
+          <button class="btn btn--primary" onclick="nav('barcelona')">Explorar Barcelona</button>
+          <button class="btn btn--ghost"   onclick="nav('madrid')">Explorar Madrid</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stats -->
+    <section class="stats-bar" aria-label="Cifras de la guía">
+      <div class="container">
+        <div class="stats-bar__inner">
+          <div><div class="stat__num" id="stat-total">0</div><div class="stat__label">Restaurantes</div></div>
+          <div><div class="stat__num" id="stat-stars">0</div><div class="stat__label">Estrellas</div></div>
+          <div><div class="stat__num">2</div><div class="stat__label">Ciudades</div></div>
+          <div><div class="stat__num">1</div><div class="stat__label">Guía de confianza</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured -->
+    <section class="section" aria-labelledby="home-featured-title">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Selección destacada</p>
+          <h2 class="section__title" id="home-featured-title">Nuestra selección</h2>
+          <p class="section__desc">Los restaurantes más distinguidos de Barcelona y Madrid, elegidos por su excelencia culinaria.</p>
+        </div>
+        <div class="featured-strip">
+          <div id="feat-main"></div>
+          <div class="featured-list" id="feat-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Distinctions legend -->
+    <section class="section section--alt" aria-labelledby="home-dist-title">
+      <div class="container">
+        <div class="section__header">
+          <p class="section__kicker">Sistema de reconocimiento</p>
+          <h2 class="section__title" id="home-dist-title">Nuestras distinciones</h2>
+          <p class="section__desc">Un sistema de evaluación riguroso e independiente para reconocer la excelencia culinaria.</p>
+        </div>
+        <div class="legend-grid">
+          <div class="legend-card">
+            <div class="legend-card__icon" aria-hidden="true">
+              <svg width="32" height="32" viewBox="0 0 32 32" fill="#BD2333"><path d="M16 2L19.2 11.8H29.6L21.2 17.8L24.4 27.6L16 21.6L7.6 27.6L10.8 17.8L2.4 11.8H12.8L16 2Z"/></svg>
+            </div>
+            <div>
+              <div class="legend-card__title">Una estrella ★</div>
+              <div class="legend-card__desc">Muy buena cocina en su categoría. Un establecimiento que merece una parada.</div>
+            </div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-card__icon" aria-hidden="true">
+              <svg width="32" height="10" viewBox="0 0 32 10" fill="#BD2333">
+                <path d="M8 0L9.8 5.5H15.5L11 8.5L12.8 14L8 11L3.2 14L5 8.5L.5 5.5H6.2L8 0Z" transform="scale(0.8) translate(0,0)"/>
+                <path d="M24 0L25.8 5.5H31.5L27 8.5L28.8 14L24 11L19.2 14L21 8.5L16.5 5.5H22.2L24 0Z" transform="scale(0.8) translate(2,0)"/>
+              </svg>
+              <br>
+              <svg width="32" height="28" viewBox="0 0 32 28" fill="#BD2333">
+                <path d="M8 1L9.8 6.5H15.5L11 9.5L12.8 15L8 12L3.2 15L5 9.5L.5 6.5H6.2L8 1Z"/>
+                <path d="M24 1L25.8 6.5H31.5L27 9.5L28.8 15L24 12L19.2 15L21 9.5L16.5 6.5H22.2L24 1Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="legend-card__title">Dos estrellas ★★</div>
+              <div class="legend-card__desc">Cocina excepcional que merece un desvío. Técnica y producto de excelencia.</div>
+            </div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-card__icon" aria-hidden="true">
+              <svg width="48" height="16" viewBox="0 0 48 16" fill="#BD2333">
+                <path d="M8 0L9.5 4.6H14.4L10.5 7.2L12 11.8L8 9.2L4 11.8L5.5 7.2L1.6 4.6H6.5L8 0Z"/>
+                <path d="M24 0L25.5 4.6H30.4L26.5 7.2L28 11.8L24 9.2L20 11.8L21.5 7.2L17.6 4.6H22.5L24 0Z"/>
+                <path d="M40 0L41.5 4.6H46.4L42.5 7.2L44 11.8L40 9.2L36 11.8L37.5 7.2L33.6 4.6H38.5L40 0Z"/>
+              </svg>
+            </div>
+            <div>
+              <div class="legend-card__title">Tres estrellas ★★★</div>
+              <div class="legend-card__desc">Cocina excepcional que justifica el viaje. Una experiencia gastronómica única en su género.</div>
+            </div>
+          </div>
+          <div class="legend-card">
+            <div class="legend-card__icon" aria-hidden="true">😊</div>
+            <div>
+              <div class="legend-card__title">Plato Miguelín</div>
+              <div class="legend-card__desc">Buena cocina con ingredientes de calidad. Relación calidad-precio sobresaliente.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /page-home -->
+
+  <!-- ============================
+       PAGE: BARCELONA
+  ============================ -->
+  <div class="page" id="page-barcelona">
+    <div class="city-hero">
+      <div class="city-hero__inner">
+        <p class="city-hero__kicker">Guía Miguelín · España</p>
+        <h1 class="city-hero__title">Barcelona</h1>
+        <p class="city-hero__desc">La capital culinaria del Mediterráneo. Tradición, innovación y producto de primera calidad.</p>
+      </div>
+    </div>
+    <div class="filter-bar" role="navigation" aria-label="Filtrar restaurantes">
+      <div class="filter-bar__inner">
+        <button class="filter-chip" aria-pressed="true"  onclick="filter('barcelona','all',this)">Todos</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('barcelona','3',this)">★★★ Tres estrellas</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('barcelona','2',this)">★★ Dos estrellas</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('barcelona','1',this)">★ Una estrella</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('barcelona','0',this)">Plato Miguelín</button>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container">
+        <div class="cards-grid" id="grid-barcelona"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================
+       PAGE: MADRID
+  ============================ -->
+  <div class="page" id="page-madrid">
+    <div class="city-hero">
+      <div class="city-hero__inner">
+        <p class="city-hero__kicker">Guía Miguelín · España</p>
+        <h1 class="city-hero__title">Madrid</h1>
+        <p class="city-hero__desc">El corazón gastronómico de España. Una escena vibrante que combina tradición y vanguardia.</p>
+      </div>
+    </div>
+    <div class="filter-bar" role="navigation" aria-label="Filtrar restaurantes">
+      <div class="filter-bar__inner">
+        <button class="filter-chip" aria-pressed="true"  onclick="filter('madrid','all',this)">Todos</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('madrid','3',this)">★★★ Tres estrellas</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('madrid','2',this)">★★ Dos estrellas</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('madrid','1',this)">★ Una estrella</button>
+        <button class="filter-chip" aria-pressed="false" onclick="filter('madrid','0',this)">Plato Miguelín</button>
+      </div>
+    </div>
+    <section class="section">
+      <div class="container">
+        <div class="cards-grid" id="grid-madrid"></div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============================
+       PAGE: SOBRE NOSOTROS
+  ============================ -->
+  <div class="page" id="page-about">
+    <div class="about-hero">
+      <div class="about-hero__inner">
+        <h1 class="about-hero__title">Sobre la Guía Miguelín</h1>
+        <p class="about-hero__lead">Una guía gastronómica independiente dedicada a descubrir y reconocer la excelencia culinaria en Barcelona y Madrid.</p>
+      </div>
+    </div>
+    <section class="about-body">
+      <div class="container">
+        <div class="about-grid">
+          <div class="about-text">
+            <h2>Nuestra misión</h2>
+            <p>La Guía Miguelín nació con un propósito claro: acercar la alta gastronomía española al gran público, con rigor, independencia y pasión por la buena cocina.</p>
+            <p>Evaluamos cada restaurante de manera anónima y con los mismos criterios: calidad de los productos, dominio de las técnicas culinarias, personalidad y creatividad de la cocina, relación calidad-precio y consistencia a lo largo del tiempo.</p>
+            <p>Nuestros inspectores son profesionales con años de experiencia gastronómica que visitan los establecimientos de incógnito, pagando su cuenta como cualquier otro comensal.</p>
+          </div>
+          <div class="values-list">
+            <div class="value-card">
+              <div class="value-card__num">01</div>
+              <div class="value-card__title">Independencia</div>
+              <div class="value-card__desc">Nuestras visitas son siempre anónimas y nuestras evaluaciones, completamente independientes de cualquier interés comercial.</div>
+            </div>
+            <div class="value-card">
+              <div class="value-card__num">02</div>
+              <div class="value-card__title">Rigor</div>
+              <div class="value-card__desc">Cada restaurante es visitado en múltiples ocasiones antes de recibir cualquier distinción. La consistencia es clave.</div>
+            </div>
+            <div class="value-card">
+              <div class="value-card__num">03</div>
+              <div class="value-card__title">Pasión</div>
+              <div class="value-card__desc">Amamos la gastronomía y creemos en su poder para crear experiencias memorables que celebran la cultura y el territorio.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+</main>
+
+<!-- ============================
+     MODAL (detalle restaurante)
+============================ -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true"
+     aria-labelledby="modal-name" onclick="closeModalOverlay(event)">
+  <div class="modal" id="modal">
+    <div class="modal__cover" id="modal-cover">
+      <button class="modal__close" onclick="closeModal()" aria-label="Cerrar">✕</button>
+      <span id="modal-emoji" role="img" aria-label="Ícono del restaurante">🍽️</span>
+    </div>
+    <div class="modal__body">
+      <div class="modal__distinction" id="modal-distinction"></div>
+      <h2 class="modal__name" id="modal-name"></h2>
+      <div class="modal__meta" id="modal-meta"></div>
+      <hr class="modal__hr">
+      <div class="modal__comment-label">Nota del inspector</div>
+      <blockquote class="modal__comment" id="modal-comment"></blockquote>
+    </div>
+  </div>
+</div>
+
+<!-- ============================
+     FOOTER
+============================ -->
+<footer class="footer" role="contentinfo">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__brand">Guía <em>Miguelín</em></div>
+        <p class="footer__tagline">La guía gastronómica independiente de Barcelona y Madrid. Rigurosa, apasionada y siempre honesta.</p>
+        <div class="footer__stars" aria-label="Tres estrellas Miguelín">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="#BD2333"><path d="M7 1L8.5 5.5H13L9.5 8L11 12.5L7 10L3 12.5L4.5 8L1 5.5H5.5L7 1Z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="#BD2333"><path d="M7 1L8.5 5.5H13L9.5 8L11 12.5L7 10L3 12.5L4.5 8L1 5.5H5.5L7 1Z"/></svg>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="#BD2333"><path d="M7 1L8.5 5.5H13L9.5 8L11 12.5L7 10L3 12.5L4.5 8L1 5.5H5.5L7 1Z"/></svg>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Explorar</div>
+        <div class="footer__links">
+          <button onclick="nav('barcelona')">Barcelona</button>
+          <button onclick="nav('madrid')">Madrid</button>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">Distinciones</div>
+        <div class="footer__links">
+          <span>★★★ Tres estrellas</span>
+          <span>★★ Dos estrellas</span>
+          <span>★ Una estrella</span>
+          <span>Plato Miguelín</span>
+        </div>
+      </div>
+      <div>
+        <div class="footer__col-title">La guía</div>
+        <div class="footer__links">
+          <button onclick="nav('about')">Sobre nosotros</button>
+          <span>Metodología</span>
+          <span>Inspectores</span>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <p class="footer__copy">&copy; 2025 Guía Miguelín. Todos los derechos reservados.</p>
+      <p class="footer__copy">Hecho con ★ y mucho buen gusto</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ==================================================
+   DATA — Restaurantes
+   Para añadir un restaurante: copia un objeto del
+   array y modifica sus campos.
+================================================== */
+const DATA = {
+  barcelona: [
+    {
+      id: 'bcn-disfrutar',
+      name: 'Disfrutar',
+      stars: 3,
+      cuisine: 'Creativa · Vanguardia',
+      neighborhood: 'Eixample',
+      price: '€€€€',
+      emoji: '🎨',
+      desc: 'Mateu Casañas, Oriol Castro y Eduard Xatruch proponen una cocina sin límites. Técnicamente impecable y llena de creatividad desbordante, es una de las mesas más emocionantes del mundo.',
+      comment: 'Una visita a Disfrutar es un viaje sin retorno al universo de lo posible en gastronomía. Cada plato es una sorpresa calculada con precisión milimétrica. Los menús de degustación son obras de arte comestibles.',
+      tags: ['Menú degustación', 'Innovación'],
+      address: 'Carrer de Villarroel, 163',
+      phone: '933 48 68 96',
+      hours: 'Mar–Sáb, mediodía y noche',
+    },
+    {
+      id: 'bcn-lasarte',
+      name: 'Lasarte',
+      stars: 3,
+      cuisine: 'Creativa · Vasca',
+      neighborhood: 'Eixample',
+      price: '€€€€',
+      emoji: '🏔️',
+      desc: 'El restaurante de Martín Berasategui en Barcelona mantiene el nivel de excelencia que caracteriza al cocinero vasco con más estrellas de España.',
+      comment: 'La cocina de Lasarte es un homenaje a la excelencia vasca trasplantada al Mediterráneo. Sabores definidos, técnica infalible y un servicio que anticipa cada necesidad del comensal.',
+      tags: ['Menú degustación', 'Alta cocina'],
+      address: 'Carrer de Mallorca, 259',
+      phone: '934 45 32 42',
+      hours: 'Mar–Sáb, mediodía y noche',
+    },
+    {
+      id: 'bcn-torres',
+      name: 'Cocina Hermanos Torres',
+      stars: 2,
+      cuisine: 'Creativa · Mediterránea',
+      neighborhood: 'Les Corts',
+      price: '€€€€',
+      emoji: '🌊',
+      desc: 'Sergio y Javier Torres han creado un espacio único: una cocina-sala donde los comensales son partícipes del proceso culinario desde el primer momento.',
+      comment: 'Los hermanos Torres demuestran que la complicidad entre sala y cocina puede convertir una cena en teatro gastronómico. Una propuesta emocionante, emotiva y técnicamente irreprochable.',
+      tags: ['Menú degustación', 'Espacio único'],
+      address: 'Carrer del Taquígraf Serra, 20',
+      phone: '934 10 05 27',
+      hours: 'Mar–Sáb, mediodía y noche',
+    },
+    {
+      id: 'bcn-tickets',
+      name: 'Tickets',
+      stars: 1,
+      cuisine: 'Creativa · Tapas de vanguardia',
+      neighborhood: 'Sant Antoni',
+      price: '€€€',
+      emoji: '🎭',
+      desc: 'El espacio informal del universo Adrià, donde la alta gastronomía se reinventa en formato de tapas en un ambiente festivo y colorido único en Barcelona.',
+      comment: 'Tickets democratiza la genialidad. Las tapas de alta cocina se suceden en un ambiente de circo-fiesta que hace que cada bocado sea una carcajada de sabor. Diversión y excelencia en el mismo plato.',
+      tags: ['Tapas', 'Ambiente festivo'],
+      address: 'Avinguda del Paral·lel, 164',
+      phone: 'Reservas online',
+      hours: 'Mar–Sáb, noche',
+    },
+    {
+      id: 'bcn-bodega',
+      name: 'Bodega 1900',
+      stars: 0,
+      cuisine: 'Española · Vermutería de autor',
+      neighborhood: 'Sant Antoni',
+      price: '€€',
+      emoji: '🍷',
+      desc: 'Una taberna moderna con referencias a la Barcelona de principios del siglo XX. El vermut y las conservas elevados a la categoría de arte culinario.',
+      comment: 'La Bodega 1900 reivindica el alma de la taberna con la técnica de la alta cocina. El vermut casero y las conservas de elaboración propia son ya clásicos irrenunciables de Barcelona.',
+      tags: ['Vermut', 'Tapas', 'Conservas'],
+      address: 'Carrer del Tamarit, 91',
+      phone: '933 25 26 59',
+      hours: 'Mar–Dom, mediodía · Vie–Sáb, noche',
+    },
+  ],
+  madrid: [
+    {
+      id: 'mad-diverxo',
+      name: 'DiverXO',
+      stars: 3,
+      cuisine: 'Creativa · Fusión asiática-mediterránea',
+      neighborhood: 'Tetuán',
+      price: '€€€€',
+      emoji: '🐉',
+      desc: 'El universo sin fronteras de David Muñoz. Un restaurante único en Europa donde la creatividad no tiene límites y cada visita es una experiencia absolutamente irrepetible.',
+      comment: 'DiverXO es la cocina más personal y perturbadora de España. David Muñoz construye platos que son manifestaciones de una mente prodigiosa: la fusión no es tendencia aquí, es identidad pura.',
+      tags: ['Menú degustación', 'Fusión', 'Sin límites'],
+      address: 'NH Eurobuilding, Padre Damián 23',
+      phone: '915 70 07 66',
+      hours: 'Mar–Sáb, noche',
+    },
+    {
+      id: 'mad-coque',
+      name: 'Coque',
+      stars: 2,
+      cuisine: 'Creativa · Española contemporánea',
+      neighborhood: 'Almagro',
+      price: '€€€€',
+      emoji: '🎖️',
+      desc: 'Los hermanos Sandoval han trasladado a Madrid la cocina que los consagró en Humanes. Un restaurante de gran nivel en todos sus aspectos: cocina, sala, bodega y sumillería.',
+      comment: 'Coque es una orquesta perfectamente afinada. La cocina de Mario Sandoval brilla con luz propia, apoyada en una sala y una bodega que están entre las mejores del panorama madrileño.',
+      tags: ['Menú degustación', 'Alta cocina', 'Gran bodega'],
+      address: 'Calle de Recoletos, 16',
+      phone: '916 04 02 02',
+      hours: 'Mar–Sáb, mediodía y noche',
+    },
+    {
+      id: 'mad-smoked',
+      name: 'Smoked Room',
+      stars: 2,
+      cuisine: 'Creativa · Ahumados y parrilla',
+      neighborhood: 'Salamanca',
+      price: '€€€€',
+      emoji: '🔥',
+      desc: 'Dani García ha creado en el corazón de Madrid un espacio íntimo donde el humo y la parrilla son los protagonistas absolutos de una cocina de altísimo nivel.',
+      comment: 'Smoked Room convierte el ahumado en alta gastronomía. La intimidad del espacio y la concentración en el producto crean una experiencia hipnótica alrededor del fuego.',
+      tags: ['Ahumados', 'Parrilla', 'Espacio íntimo'],
+      address: 'Hotel Gallery, Jorge Juan 33',
+      phone: '917 89 97 16',
+      hours: 'Lun–Sáb, noche',
+    },
+    {
+      id: 'mad-sacha',
+      name: 'Sacha',
+      stars: 1,
+      cuisine: 'Española de mercado',
+      neighborhood: 'Salamanca',
+      price: '€€€',
+      emoji: '🥘',
+      desc: 'Una institución madrileña. La cocina de mercado más honesta de la capital en un ambiente de bistró que nunca pasa de moda.',
+      comment: 'Sacha es la cocina de la memoria emotiva. Producto impecable, sin artificios, con la sabiduría de décadas cocinando para los que saben. Una de las mesas irrenunciables de Madrid.',
+      tags: ['Producto', 'Bistró', 'Clásico'],
+      address: 'Juan Hurtado de Mendoza, 11',
+      phone: '913 45 59 52',
+      hours: 'Lun–Sáb, mediodía y noche',
+    },
+    {
+      id: 'mad-tasquita',
+      name: 'La Tasquita de Enfrente',
+      stars: 0,
+      cuisine: 'Española · Cocina de mercado',
+      neighborhood: 'Centro',
+      price: '€€',
+      emoji: '🫒',
+      desc: 'El templo del producto en Madrid. Juanjo López lleva décadas sirviendo la mejor materia prima española sin más adorno que la mano del cocinero.',
+      comment: 'La Tasquita demuestra que el lujo verdadero es el producto excepcional. Sin menús fijos, sin artificios: lo mejor que llegó al mercado ese día, cocinado con respeto absoluto.',
+      tags: ['Mercado', 'Producto', 'Sin carta fija'],
+      address: 'Calle de la Ballesta, 6',
+      phone: '915 32 54 49',
+      hours: 'Lun–Sáb, mediodía y noche',
+    },
+  ],
+};
+
+/* ==================================================
+   STAR / DISTINCTION HELPERS
+================================================== */
+function starSVG() {
+  return `<svg width="13" height="13" viewBox="0 0 13 13" fill="#BD2333" aria-hidden="true"><path d="M6.5 1L7.9 5H12L8.8 7.4L10.2 11.5L6.5 9.1L2.8 11.5L4.2 7.4L1 5H5.1L6.5 1Z"/></svg>`;
+}
+
+function distinction(stars) {
+  if (stars === 0) {
+    return `<span class="dist dist--plate">Plato Miguelín</span>`;
+  }
+  const label = `${stars} estrella${stars > 1 ? 's' : ''} Miguelín`;
+  return `<span class="dist" aria-label="${label}">${starSVG().repeat(stars)}</span>`;
+}
+
+/* ==================================================
+   RENDER CARD
+================================================== */
+function cardHTML(r) {
+  const tags = r.tags.map(t => `<span class="tag">${t}</span>`).join('');
+  const ariaLabel = `${r.name}, ${r.stars > 0 ? r.stars + ' estrella' + (r.stars > 1 ? 's' : '') : 'Plato Miguelín'}, ${r.neighborhood}`;
+  return `
+    <article class="r-card"
+      tabindex="0"
+      role="button"
+      aria-label="${ariaLabel}"
+      data-stars="${r.stars}"
+      onclick="openModal('${r.id}')"
+      onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openModal('${r.id}')}"
+    >
+      <div class="r-card__img" aria-hidden="true">
+        <span role="img" aria-label="${r.name}">${r.emoji}</span>
+        <div class="r-card__badge">${distinction(r.stars)}</div>
+      </div>
+      <div class="r-card__body">
+        <h3 class="r-card__name">${r.name}</h3>
+        <div class="r-card__meta">
+          <span>${r.cuisine}</span>
+          <span class="r-card__dot" aria-hidden="true"></span>
+          <span>${r.neighborhood}</span>
+        </div>
+        <p class="r-card__desc">${r.desc}</p>
+        <div class="r-card__foot">
+          <div class="r-card__tags">${tags}</div>
+          <span class="r-card__price" aria-label="Precio aproximado: ${r.price}">${r.price}</span>
+        </div>
+      </div>
+    </article>`;
+}
+
+function emptyHTML() {
+  return `
+    <div class="empty-grid">
+      <span class="empty-grid__icon" aria-hidden="true">🔍</span>
+      <h3 class="empty-grid__title">Sin resultados</h3>
+      <p class="empty-grid__desc">No hay restaurantes con esta distinción todavía. Vuelve pronto.</p>
+    </div>`;
+}
+
+/* ==================================================
+   GRIDS INIT
+================================================== */
+function initGrids() {
+  ['barcelona', 'madrid'].forEach(city => {
+    const g = document.getElementById(`grid-${city}`);
+    const items = DATA[city];
+    g.innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML();
+  });
+}
+
+/* ==================================================
+   FILTER
+================================================== */
+function filter(city, stars, btn) {
+  const bar = btn.closest('.filter-bar__inner');
+  bar.querySelectorAll('.filter-chip').forEach(c => c.setAttribute('aria-pressed', 'false'));
+  btn.setAttribute('aria-pressed', 'true');
+
+  const items = stars === 'all'
+    ? DATA[city]
+    : DATA[city].filter(r => String(r.stars) === stars);
+
+  const g = document.getElementById(`grid-${city}`);
+  g.innerHTML = items.length ? items.map(cardHTML).join('') : emptyHTML();
+}
+
+/* ==================================================
+   MODAL
+================================================== */
+function findRest(id) {
+  return Object.values(DATA).flat().find(r => r.id === id);
+}
+
+function openModal(id) {
+  const r = findRest(id);
+  if (!r) return;
+
+  document.getElementById('modal-emoji').textContent = r.emoji;
+  document.getElementById('modal-distinction').innerHTML = distinction(r.stars);
+  document.getElementById('modal-name').textContent = r.name;
+  document.getElementById('modal-comment').textContent = r.comment;
+  document.getElementById('modal-meta').innerHTML = `
+    <div class="modal__meta-item">
+      <div class="modal__meta-label">Cocina</div>
+      <div class="modal__meta-value">${r.cuisine}</div>
+    </div>
+    <div class="modal__meta-item">
+      <div class="modal__meta-label">Barrio</div>
+      <div class="modal__meta-value">${r.neighborhood}</div>
+    </div>
+    <div class="modal__meta-item">
+      <div class="modal__meta-label">Dirección</div>
+      <div class="modal__meta-value">${r.address}</div>
+    </div>
+    <div class="modal__meta-item">
+      <div class="modal__meta-label">Precio</div>
+      <div class="modal__meta-value">${r.price}</div>
+    </div>
+    <div class="modal__meta-item">
+      <div class="modal__meta-label">Teléfono</div>
+      <div class="modal__meta-value">${r.phone}</div>
+    </div>
+    <div class="modal__meta-item">
+      <div class="modal__meta-label">Horario</div>
+      <div class="modal__meta-value">${r.hours}</div>
+    </div>`;
+
+  const overlay = document.getElementById('modal-overlay');
+  overlay.classList.add('is-open');
+  document.body.style.overflow = 'hidden';
+  setTimeout(() => document.querySelector('.modal__close').focus(), 60);
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('is-open');
+  document.body.style.overflow = '';
+}
+
+function closeModalOverlay(e) {
+  if (e.target === document.getElementById('modal-overlay')) closeModal();
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ==================================================
+   NAVIGATION
+================================================== */
+const PAGE_TITLES = {
+  home:      'Guía Miguelín',
+  barcelona: 'Barcelona — Guía Miguelín',
+  madrid:    'Madrid — Guía Miguelín',
+  about:     'Sobre nosotros — Guía Miguelín',
+};
+
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('is-active'));
+  document.querySelectorAll('.nav__btn').forEach(b => b.removeAttribute('aria-current'));
+
+  document.getElementById(`page-${page}`).classList.add('is-active');
+  const btn = document.getElementById(`nav-${page}`);
+  if (btn) btn.setAttribute('aria-current', 'page');
+
+  document.title = PAGE_TITLES[page] || 'Guía Miguelín';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  closeModal();
+}
+
+/* ==================================================
+   MOBILE MENU
+================================================== */
+function toggleMenu() {
+  const mn = document.getElementById('mobile-nav');
+  const hb = document.getElementById('hamburger');
+  const isOpen = mn.classList.toggle('is-open');
+  hb.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  hb.textContent = isOpen ? '✕' : '☰';
+  hb.setAttribute('aria-label', isOpen ? 'Cerrar menú' : 'Abrir menú');
+}
+
+/* ==================================================
+   ANIMATED COUNTERS
+================================================== */
+function animCount(id, target, duration = 900) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const start = performance.now();
+  const update = (now) => {
+    const t = Math.min((now - start) / duration, 1);
+    el.textContent = Math.round(t * target);
+    if (t < 1) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+
+/* ==================================================
+   FEATURED SECTION (HOME)
+================================================== */
+function buildFeatured() {
+  const all = Object.values(DATA).flat();
+  const top3 = all.filter(r => r.stars === 3);
+  const top2 = all.filter(r => r.stars >= 2);
+
+  // Main card
+  const mainEl = document.getElementById('feat-main');
+  if (top3.length) {
+    const r = top3[0];
+    mainEl.innerHTML = `
+      <div class="featured-main" onclick="openModal('${r.id}')" tabindex="0" role="button"
+        aria-label="${r.name}" onkeydown="if(event.key==='Enter'){openModal('${r.id}')}">
+        <div class="featured-main__lines" aria-hidden="true"></div>
+        <div class="featured-main__grad"  aria-hidden="true"></div>
+        <div class="featured-main__body">
+          <span class="featured-main__chip">${r.stars} Estrella${r.stars > 1 ? 's' : ''} Miguelín</span>
+          <div class="featured-main__name">${r.name}</div>
+          <div class="featured-main__meta">${r.cuisine} · ${r.neighborhood}</div>
+        </div>
+      </div>`;
+  } else {
+    mainEl.innerHTML = `
+      <div class="featured-empty">
+        <span class="featured-empty__icon" aria-hidden="true">★</span>
+        <p class="featured-empty__text">Los restaurantes destacados aparecerán aquí</p>
+      </div>`;
+  }
+
+  // Side list
+  const listEl = document.getElementById('feat-list');
+  const sideItems = top2.slice(0, 4);
+  if (sideItems.length) {
+    listEl.innerHTML = sideItems.map(r => `
+      <div class="featured-item" onclick="openModal('${r.id}')" tabindex="0" role="button"
+        aria-label="${r.name}" onkeydown="if(event.key==='Enter'){openModal('${r.id}')}">
+        <div class="featured-item__icon" aria-hidden="true">${r.emoji}</div>
+        <div>
+          <div class="fi-name">${r.name}</div>
+          <div class="fi-meta">${distinction(r.stars)} · ${r.neighborhood}</div>
+        </div>
+      </div>`).join('');
+  } else {
+    listEl.innerHTML = `<p style="color:var(--color-text-tertiary);font-size:var(--font-size-md);padding:var(--space-9) 0">
+      Los restaurantes destacados aparecerán aquí cuando se añadan.</p>`;
+  }
+}
+
+/* ==================================================
+   INIT
+================================================== */
+document.addEventListener('DOMContentLoaded', () => {
+  initGrids();
+  buildFeatured();
+
+  const total = Object.values(DATA).flat().length;
+  const stars = Object.values(DATA).flat().reduce((s, r) => s + r.stars, 0);
+  animCount('stat-total', total);
+  animCount('stat-stars', stars);
+});
+</script>
+</body>
+</html>
