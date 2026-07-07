@@ -954,7 +954,173 @@
       .city-hero { padding-inline: var(--space-7); }
       .filter-bar__inner { padding-inline: var(--space-7); }
       .about-hero { padding-inline: var(--space-7); }
+      .ai-hero { padding-inline: var(--space-7); }
+      .ai-chat__form { flex-direction: column; }
     }
+
+    /* ===========================
+       AI PAGE
+    =========================== */
+    .ai-hero {
+      background: linear-gradient(135deg, #0f0f1a 0%, #1a0a0a 50%, #0a0f1a 100%);
+      padding: var(--space-12) var(--space-10);
+      padding-top: calc(var(--space-12) + 8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .ai-hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      opacity: .04;
+      background-image:
+        linear-gradient(rgba(189,35,51,.6) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(189,35,51,.6) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+    .ai-hero__inner {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+    .ai-hero__kicker {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--color-brand);
+      margin-bottom: var(--space-7);
+      display: flex;
+      align-items: center;
+      gap: var(--space-5);
+    }
+    .ai-hero__kicker::after {
+      content: '';
+      display: block;
+      width: 40px;
+      height: 1px;
+      background: var(--color-brand);
+    }
+    .ai-hero__title {
+      font-size: clamp(32px, 5vw, 60px);
+      font-weight: var(--font-weight-bold);
+      color: var(--color-white);
+      line-height: 1.07;
+      letter-spacing: -.025em;
+      max-width: 640px;
+      margin-bottom: var(--space-8);
+    }
+    .ai-hero__subtitle {
+      font-size: var(--font-size-2xl);
+      color: rgba(255,255,255,.65);
+      max-width: 500px;
+      line-height: 1.65;
+    }
+
+    .ai-chat {
+      background: var(--color-surface-light);
+      border-radius: var(--radius-xs);
+      padding: var(--space-10);
+      margin-bottom: var(--space-10);
+    }
+    .ai-chat__label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--color-text-tertiary);
+      margin-bottom: var(--space-7);
+    }
+    .ai-chat__form {
+      display: flex;
+      gap: var(--space-7);
+    }
+    .ai-chat__input {
+      flex: 1;
+      font-family: var(--font-family);
+      font-size: var(--font-size-xl);
+      color: var(--color-text-primary);
+      background: var(--color-white);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-sm);
+      padding: 14px var(--space-9);
+      transition: border-color var(--motion);
+      outline: none;
+    }
+    .ai-chat__input:focus { border-color: var(--color-brand); }
+    .ai-chat__input::placeholder { color: var(--color-text-tertiary); }
+
+    .ai-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-5);
+      margin-top: var(--space-7);
+    }
+    .ai-suggestion-chip {
+      font-family: var(--font-family);
+      font-size: var(--font-size-md);
+      font-weight: var(--font-weight-medium);
+      color: var(--color-text-secondary);
+      background: var(--color-white);
+      border: 1.5px solid var(--color-border);
+      border-radius: var(--radius-pill);
+      padding: var(--space-5) var(--space-8);
+      cursor: pointer;
+      transition: all var(--motion);
+    }
+    .ai-suggestion-chip:hover {
+      border-color: var(--color-brand);
+      color: var(--color-brand);
+    }
+
+    .ai-response {
+      background: var(--color-white);
+      border: 1.5px solid var(--color-border);
+      border-left: 4px solid var(--color-brand);
+      border-radius: var(--radius-xs);
+      padding: var(--space-9) var(--space-10);
+      margin-top: var(--space-9);
+      display: none;
+    }
+    .ai-response.is-visible { display: block; animation: fadeUp .2s ease; }
+    .ai-response__label {
+      font-size: var(--font-size-sm);
+      font-weight: var(--font-weight-bold);
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--color-brand);
+      margin-bottom: var(--space-7);
+    }
+    .ai-response__text {
+      font-size: var(--font-size-xl);
+      color: var(--color-text-secondary);
+      line-height: 1.7;
+    }
+
+    .ai-source-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-semibold);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      padding: 3px 8px;
+      border-radius: var(--radius-pill);
+      margin-left: var(--space-5);
+      vertical-align: middle;
+    }
+    .ai-source-tag--guide {
+      background: rgba(189,35,51,.1);
+      color: var(--color-brand);
+    }
+    .ai-source-tag--web {
+      background: rgba(25,100,200,.1);
+      color: #1464c8;
+    }
+
+    .ai-picks-section { margin-top: var(--space-10); }
   </style>
 </head>
 <body>
@@ -977,6 +1143,7 @@
       <button class="nav__btn" id="nav-home" onclick="nav('home')" aria-current="page">Inicio</button>
       <button class="nav__btn" id="nav-barcelona" onclick="nav('barcelona')">Barcelona</button>
       <button class="nav__btn" id="nav-madrid" onclick="nav('madrid')">Madrid</button>
+      <button class="nav__btn" id="nav-ai" onclick="nav('ai')">IA Recomendaciones</button>
       <button class="nav__btn" id="nav-about" onclick="nav('about')">Sobre nosotros</button>
     </nav>
 
@@ -989,6 +1156,7 @@
   <button class="nav__btn" onclick="nav('home');   toggleMenu()">Inicio</button>
   <button class="nav__btn" onclick="nav('barcelona'); toggleMenu()">Barcelona</button>
   <button class="nav__btn" onclick="nav('madrid');  toggleMenu()">Madrid</button>
+  <button class="nav__btn" onclick="nav('ai');      toggleMenu()">IA Recomendaciones</button>
   <button class="nav__btn" onclick="nav('about');   toggleMenu()">Sobre nosotros</button>
 </nav>
 
@@ -1159,6 +1327,71 @@
   </div>
 
   <!-- ============================
+       PAGE: IA RECOMENDACIONES
+  ============================ -->
+  <div class="page" id="page-ai">
+
+    <!-- Hero -->
+    <div class="ai-hero">
+      <div class="ai-hero__inner">
+        <p class="ai-hero__kicker">Inteligencia Artificial · Guía Miguelín</p>
+        <h1 class="ai-hero__title">Tu asistente gastronómico personal</h1>
+        <p class="ai-hero__subtitle">Combina nuestras recomendaciones curadas con búsqueda en internet para darte la sugerencia perfecta para cada ocasión.</p>
+      </div>
+    </div>
+
+    <!-- Chat interface -->
+    <section class="section">
+      <div class="container">
+
+        <div class="ai-chat">
+          <p class="ai-chat__label">¿Qué tipo de restaurante buscas?</p>
+          <div class="ai-chat__form">
+            <input
+              class="ai-chat__input"
+              id="ai-input"
+              type="text"
+              placeholder="Ej: Algo romántico en Barcelona para una cena especial…"
+              onkeydown="if(event.key==='Enter') aiSearch()"
+              aria-label="Describe qué restaurante buscas"
+            />
+            <button class="btn btn--primary" onclick="aiSearch()">Buscar</button>
+          </div>
+          <div class="ai-suggestions">
+            <button class="ai-suggestion-chip" onclick="aiSearchQuery('Cena romántica en Barcelona')">Cena romántica en Barcelona</button>
+            <button class="ai-suggestion-chip" onclick="aiSearchQuery('Alta cocina creativa en Madrid')">Alta cocina creativa en Madrid</button>
+            <button class="ai-suggestion-chip" onclick="aiSearchQuery('Tapas con estrella Michelin')">Tapas con estrella Michelin</button>
+            <button class="ai-suggestion-chip" onclick="aiSearchQuery('Experiencia gastronómica única')">Experiencia gastronómica única</button>
+            <button class="ai-suggestion-chip" onclick="aiSearchQuery('Mejor relación calidad-precio')">Mejor relación calidad-precio</button>
+          </div>
+          <div class="ai-response" id="ai-response">
+            <p class="ai-response__label">✦ Recomendación IA</p>
+            <p class="ai-response__text" id="ai-response-text"></p>
+          </div>
+        </div>
+
+        <!-- From our guide -->
+        <div class="section__header">
+          <p class="section__kicker">Nuestra selección</p>
+          <h2 class="section__title">Recomendados por la guía</h2>
+          <p class="section__desc">Los restaurantes de nuestra lista que más recomendamos según el momento y la ocasión.</p>
+        </div>
+        <div class="cards-grid" id="grid-ai"></div>
+
+        <!-- From the web (static PoC) -->
+        <div class="section__header" style="margin-top: var(--space-12);">
+          <p class="section__kicker">Tendencias · Internet</p>
+          <h2 class="section__title">Lo que está hablando la ciudad</h2>
+          <p class="section__desc">Restaurantes de tendencia en Barcelona y Madrid según las últimas reseñas y menciones en medios gastronómicos.</p>
+        </div>
+        <div class="cards-grid" id="grid-ai-web"></div>
+
+      </div>
+    </section>
+
+  </div><!-- /page-ai -->
+
+  <!-- ============================
        PAGE: SOBRE NOSOTROS
   ============================ -->
   <div class="page" id="page-about">
@@ -1242,6 +1475,7 @@
         <div class="footer__links">
           <button onclick="nav('barcelona')">Barcelona</button>
           <button onclick="nav('madrid')">Madrid</button>
+          <button onclick="nav('ai')">IA Recomendaciones</button>
         </div>
       </div>
       <div>
@@ -1583,6 +1817,7 @@ const PAGE_TITLES = {
   home:      'Guía Miguelín',
   barcelona: 'Barcelona — Guía Miguelín',
   madrid:    'Madrid — Guía Miguelín',
+  ai:        'IA Recomendaciones — Guía Miguelín',
   about:     'Sobre nosotros — Guía Miguelín',
 };
 
@@ -1677,11 +1912,162 @@ function buildFeatured() {
 }
 
 /* ==================================================
+   AI PAGE — DATA & LOGIC
+================================================== */
+
+// Web-sourced PoC restaurants (simulated internet results)
+const DATA_WEB = [
+  {
+    id: 'web-compartir',
+    name: 'Compartir Barcelona',
+    stars: 1,
+    cuisine: 'Creativa · Compartir',
+    neighborhood: 'Eixample',
+    price: '€€€',
+    emoji: '🤝',
+    desc: 'El nuevo proyecto barcelonés de los creadores de Disfrutar. Una propuesta más informal centrada en platos para compartir con un altísimo nivel técnico.',
+    comment: 'La frescura y la creatividad que caracterizan a este equipo brillan en un formato más accesible. Imprescindible en la escena barcelonesa actual.',
+    tags: ['Para compartir', 'Tendencia 2025'],
+    address: 'Carrer de Valencia, 225',
+    phone: '931 25 80 20',
+    hours: 'Mar–Sáb, mediodía y noche',
+    source: 'web',
+  },
+  {
+    id: 'web-clos',
+    name: 'Clos de la Victoria',
+    stars: 0,
+    cuisine: 'Catalana · Producto',
+    neighborhood: 'Born',
+    price: '€€',
+    emoji: '🌿',
+    desc: 'Una bodega reconvertida en restaurante de producto en el corazón del Born. Carta corta y cambiante según el mercado, vinos naturales y ambiente íntimo.',
+    comment: 'Uno de los descubrimientos del año. La cocina honesta y de temporada en un espacio con personalidad propia.',
+    tags: ['Vinos naturales', 'Producto', 'Born'],
+    address: 'Carrer del Parlament, 12',
+    phone: '932 68 44 10',
+    hours: 'Lun–Sáb, mediodía y noche',
+    source: 'web',
+  },
+  {
+    id: 'web-tripea',
+    name: 'Tripea',
+    stars: 1,
+    cuisine: 'Creativa · Fusión latina',
+    neighborhood: 'Lavapiés',
+    price: '€€€',
+    emoji: '🌶️',
+    desc: 'La cocina de Roberto Martínez Foronda en el Mercado de Vallehermoso ha conquistado Madrid con su fusión audaz entre técnica española y sabores latinoamericanos.',
+    comment: 'Tripea es uno de los grandes hallazgos madrileños. Una apuesta personal, vibrante y llena de sabor que merece reconocimiento mayor.',
+    tags: ['Fusión', 'Tendencia 2025', 'Mercado'],
+    address: 'Mercado de Vallehermoso, Local 32',
+    phone: '910 31 29 94',
+    hours: 'Mié–Dom, mediodía · Vie–Sáb, noche',
+    source: 'web',
+  },
+  {
+    id: 'web-manero',
+    name: 'Manero',
+    stars: 0,
+    cuisine: 'Madrileña · Taberna moderna',
+    neighborhood: 'Chamberí',
+    price: '€€',
+    emoji: '🍺',
+    desc: 'La taberna que Madrid necesitaba. Cocina madrileña de siempre ejecutada con rigor y sin complejos, en uno de los barrios más animados de la capital.',
+    comment: 'Manero demuestra que la tradición también puede sorprender. Sus callos y su tortilla son ya referencia en la ciudad.',
+    tags: ['Taberna', 'Cocina madrileña', 'Chamberí'],
+    address: 'Calle de Hartzenbusch, 13',
+    phone: '913 08 21 65',
+    hours: 'Lun–Dom, mediodía y noche',
+    source: 'web',
+  },
+];
+
+// Curated AI picks from our own guide (featured subset for the AI page)
+const AI_PICKS_IDS = ['bcn-disfrutar', 'mad-diverxo', 'bcn-tickets', 'mad-sacha', 'bcn-bodega', 'mad-tasquita'];
+
+// Pre-defined PoC responses keyed by topic
+const AI_RESPONSES = {
+  romantico: {
+    match: /romántic|roman|cena especial|aniversario|pareja/i,
+    text: `Para una cena romántica, te recomiendo <strong>Lasarte</strong> en Barcelona <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> — tres estrellas Miguelín con una sala elegante y un servicio impecable que hace que cualquier ocasión sea memorable. En Madrid, <strong>Smoked Room</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> ofrece una atmósfera íntima y envolvente alrededor del fuego que resulta verdaderamente especial. Si buscas algo más de tendencia, <strong>Compartir Barcelona</strong> <span class="ai-source-tag ai-source-tag--web">🌐 Web</span> está generando mucho entusiasmo en 2025 para cenas en pareja.`,
+  },
+  creativa: {
+    match: /creativ|vanguard|innovaci|experimentar|sorprender/i,
+    text: `Para cocina de vanguardia, <strong>Disfrutar</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> es la referencia absoluta en Barcelona — tres estrellas y considerado uno de los mejores restaurantes del mundo. En Madrid, <strong>DiverXO</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> de David Muñoz es una experiencia que literalmente redefine los límites de la cocina. Para algo más accesible pero igualmente creativo, <strong>Tripea</strong> <span class="ai-source-tag ai-source-tag--web">🌐 Web</span> en Madrid está siendo la sorpresa del año con su fusión latino-española.`,
+  },
+  tapas: {
+    match: /tapas|informal|bar|aperitivo|picoteo/i,
+    text: `Para tapas de alto nivel, <strong>Tickets</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> en Barcelona es único — alta gastronomía en formato festivo del universo Adrià. <strong>Bodega 1900</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span>, también en Barcelona, reivindica el vermut y las conservas como arte. En Madrid, <strong>La Tasquita de Enfrente</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> o <strong>Manero</strong> <span class="ai-source-tag ai-source-tag--web">🌐 Web</span> en Chamberí son opciones excelentes para una tarde de picoteo con producto de calidad.`,
+  },
+  calidad: {
+    match: /calidad.precio|precio|económic|barato|accesible/i,
+    text: `Para la mejor relación calidad-precio, <strong>Bodega 1900</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> en Barcelona (€€) es una elección excepcional — cocina del universo Adrià sin el precio de sus restaurantes estrella. <strong>La Tasquita de Enfrente</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> en Madrid es otro imprescindible: producto extraordinario a precios razonables. En tendencias recientes, <strong>Clos de la Victoria</strong> <span class="ai-source-tag ai-source-tag--web">🌐 Web</span> en el Born es uno de los descubrimientos del año con una excelente propuesta a €€.`,
+  },
+  default: {
+    text: `Basándome en nuestra guía y en las últimas tendencias, te recomiendo <strong>Disfrutar</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> si buscas la cumbre de la gastronomía española en Barcelona, y <strong>DiverXO</strong> <span class="ai-source-tag ai-source-tag--guide">★ Guía</span> para la experiencia más atrevida en Madrid. Para descubrir lo nuevo, <strong>Compartir Barcelona</strong> <span class="ai-source-tag ai-source-tag--web">🌐 Web</span> y <strong>Tripea</strong> <span class="ai-source-tag ai-source-tag--web">🌐 Web</span> en Madrid son las grandes apuestas de 2025. ¿Tienes alguna preferencia de ciudad, tipo de cocina u ocasión especial?`,
+  },
+};
+
+function aiSearchQuery(query) {
+  document.getElementById('ai-input').value = query;
+  aiSearch();
+}
+
+function aiSearch() {
+  const query = document.getElementById('ai-input').value.trim();
+  const responseEl = document.getElementById('ai-response');
+  const textEl = document.getElementById('ai-response-text');
+
+  let matched = AI_RESPONSES.default;
+  if (query) {
+    for (const key of Object.keys(AI_RESPONSES)) {
+      if (key === 'default') continue;
+      if (AI_RESPONSES[key].match.test(query)) {
+        matched = AI_RESPONSES[key];
+        break;
+      }
+    }
+  }
+
+  textEl.innerHTML = matched.text;
+  responseEl.classList.remove('is-visible');
+  // Trigger reflow for animation replay
+  void responseEl.offsetWidth;
+  responseEl.classList.add('is-visible');
+}
+
+function initAIPage() {
+  // Our guide picks
+  const all = Object.values(DATA).flat();
+  const picks = AI_PICKS_IDS.map(id => all.find(r => r.id === id)).filter(Boolean);
+  const gridGuide = document.getElementById('grid-ai');
+  gridGuide.innerHTML = picks.map(cardHTML).join('');
+
+  // Web picks — reuse cardHTML but add a web source badge via custom field
+  const gridWeb = document.getElementById('grid-ai-web');
+  gridWeb.innerHTML = DATA_WEB.map(r => {
+    const card = cardHTML(r);
+    // Inject a "Web" source label into card body after the name
+    return card.replace(
+      `<h3 class="r-card__name">${r.name}</h3>`,
+      `<h3 class="r-card__name">${r.name} <span class="ai-source-tag ai-source-tag--web" style="font-size:10px">🌐 Tendencia</span></h3>`
+    );
+  }).join('');
+
+  // Register web restaurants in DATA so modal works
+  if (!DATA.web) {
+    DATA.web = DATA_WEB;
+  }
+}
+
+/* ==================================================
    INIT
 ================================================== */
 document.addEventListener('DOMContentLoaded', () => {
   initGrids();
   buildFeatured();
+  initAIPage();
 
   const total = Object.values(DATA).flat().length;
   const stars = Object.values(DATA).flat().reduce((s, r) => s + r.stars, 0);
